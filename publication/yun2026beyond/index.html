@@ -8,7 +8,7 @@
 <link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media=print onload="this.media='all'">
 <meta name=author content="Chulhee Yun">
-<meta name=description content="Dynamic sample reweighting can emphasize informative examples, but it also changes update geometry. Under interpolation, the usual loss-gap view is sufficient; outside it, minibatch-dependent weights can amplify the mean-squared deviation of the weighted gradient from the full gradient by a factor quadratic in the minibatch size relative to uniform averaging. We construct a well-conditioned deterministic full-batch problem where the best local linear complexity of entropy-smoothed loss reweighting grows with component-gradient variation, while uniform gradient descent is unaffected by that variation. Motivated by this failure, we propose Geometry-Aware Reweighting (GAR), which retains the quadratic update norm in the same descent calculation. GAR preserves the usual minibatch-variance scale of uniform SGD, improves its convergence upper bound by an explicit nonnegative margin, and locally damps the directions in which loss-only weighting creates additional curvature. Experiments on language models from 120M to 300M parameters show improved average log-perplexity over uniform AdamW and loss-only reweighting.">
+<meta name=description content="Dynamic sample reweighting can emphasize informative examples during training, and several recent methods use the per-sample loss to determine these weights. Per-sample loss indicates which samples are difficult, but it does not reveal how emphasizing those samples changes the geometry of the optimization update. We show that this distinction can matter even on simple strongly convex problems. For a broad class of loss-only reweighting schemes, upweighting higher-loss examples can lead to an arbitrarily worse local convergence rate than gradient descent with uniform sample weights. Moreover, for exponential loss-based reweighting, increasing the step size past a threshold produces a stable two-cycle (a persistent oscillation) even when uniform-weight gradient descent remains stable. To address this limitation, we propose **Geometry-Aware Reweighting (GAR)**, which chooses weights using both loss and gradient information. For minibatch SGD, GAR satisfies the standard upper bound of uniform-weight SGD minus an explicit nonnegative term, and it avoids the instability in our hard example. We also derive practical extensions to momentum and AdamW. Experiments on 120M--300M language models show that GAR achieves lower evaluation log-perplexity than both uniform-weight AdamW and the loss-based LinUpper reweighting (Sow et al., 2025).">
 <link rel=alternate hreflang=en-us href=https://chulheeyun.github.io/publication/yun2026beyond/>
 <meta name=theme-color content="#bbdefb">
 <script src=/js/mathjax-config.js></script>
@@ -24,13 +24,13 @@
 <meta property="twitter:card" content="summary">
 <meta property="og:site_name" content="Chulhee “Charlie” Yun">
 <meta property="og:url" content="https://chulheeyun.github.io/publication/yun2026beyond/">
-<meta property="og:title" content="Beyond Loss Gaps: Stability and Geometry in Dynamic Sample Reweighting | Chulhee “Charlie” Yun">
-<meta property="og:description" content="Dynamic sample reweighting can emphasize informative examples, but it also changes update geometry. Under interpolation, the usual loss-gap view is sufficient; outside it, minibatch-dependent weights can amplify the mean-squared deviation of the weighted gradient from the full gradient by a factor quadratic in the minibatch size relative to uniform averaging. We construct a well-conditioned deterministic full-batch problem where the best local linear complexity of entropy-smoothed loss reweighting grows with component-gradient variation, while uniform gradient descent is unaffected by that variation. Motivated by this failure, we propose Geometry-Aware Reweighting (GAR), which retains the quadratic update norm in the same descent calculation. GAR preserves the usual minibatch-variance scale of uniform SGD, improves its convergence upper bound by an explicit nonnegative margin, and locally damps the directions in which loss-only weighting creates additional curvature. Experiments on language models from 120M to 300M parameters show improved average log-perplexity over uniform AdamW and loss-only reweighting."><meta property="og:image" content="https://chulheeyun.github.io/media/icon_huab7a42417b42d6935dd5e37419205d92_14830_512x512_fill_lanczos_center_3.png">
+<meta property="og:title" content="Loss Alone Is Not Enough: Stability and Geometry in Dynamic Sample Reweighting | Chulhee “Charlie” Yun">
+<meta property="og:description" content="Dynamic sample reweighting can emphasize informative examples during training, and several recent methods use the per-sample loss to determine these weights. Per-sample loss indicates which samples are difficult, but it does not reveal how emphasizing those samples changes the geometry of the optimization update. We show that this distinction can matter even on simple strongly convex problems. For a broad class of loss-only reweighting schemes, upweighting higher-loss examples can lead to an arbitrarily worse local convergence rate than gradient descent with uniform sample weights. Moreover, for exponential loss-based reweighting, increasing the step size past a threshold produces a stable two-cycle (a persistent oscillation) even when uniform-weight gradient descent remains stable. To address this limitation, we propose **Geometry-Aware Reweighting (GAR)**, which chooses weights using both loss and gradient information. For minibatch SGD, GAR satisfies the standard upper bound of uniform-weight SGD minus an explicit nonnegative term, and it avoids the instability in our hard example. We also derive practical extensions to momentum and AdamW. Experiments on 120M--300M language models show that GAR achieves lower evaluation log-perplexity than both uniform-weight AdamW and the loss-based LinUpper reweighting (Sow et al., 2025)."><meta property="og:image" content="https://chulheeyun.github.io/media/icon_huab7a42417b42d6935dd5e37419205d92_14830_512x512_fill_lanczos_center_3.png">
 <meta property="twitter:image" content="https://chulheeyun.github.io/media/icon_huab7a42417b42d6935dd5e37419205d92_14830_512x512_fill_lanczos_center_3.png"><meta property="og:locale" content="en-us">
 <meta property="article:published_time" content="2023-10-28T00:00:00+00:00">
-<meta property="article:modified_time" content="2026-09-02T04:00:00+00:00">
-<script type=application/ld+json>{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://chulheeyun.github.io/publication/yun2026beyond/"},"headline":"Beyond Loss Gaps: Stability and Geometry in Dynamic Sample Reweighting","datePublished":"2023-10-28T00:00:00Z","dateModified":"2026-09-02T04:00:00Z","author":{"@type":"Person","name":"Chulhee Yun"},"publisher":{"@type":"Organization","name":"Chulhee “Charlie” Yun","logo":{"@type":"ImageObject","url":"https://chulheeyun.github.io/media/icon_huab7a42417b42d6935dd5e37419205d92_14830_192x192_fill_lanczos_center_3.png"}},"description":"Dynamic sample reweighting can emphasize informative examples, but it also changes update geometry. Under interpolation, the usual loss-gap view is sufficient; outside it, minibatch-dependent weights can amplify the mean-squared deviation of the weighted gradient from the full gradient by a factor quadratic in the minibatch size relative to uniform averaging. We construct a well-conditioned deterministic full-batch problem where the best local linear complexity of entropy-smoothed loss reweighting grows with component-gradient variation, while uniform gradient descent is unaffected by that variation. Motivated by this failure, we propose Geometry-Aware Reweighting (GAR), which retains the quadratic update norm in the same descent calculation. GAR preserves the usual minibatch-variance scale of uniform SGD, improves its convergence upper bound by an explicit nonnegative margin, and locally damps the directions in which loss-only weighting creates additional curvature. Experiments on language models from 120M to 300M parameters show improved average log-perplexity over uniform AdamW and loss-only reweighting."}</script>
-<title>Beyond Loss Gaps: Stability and Geometry in Dynamic Sample Reweighting | Chulhee “Charlie” Yun</title>
+<meta property="article:modified_time" content="2026-12-19T00:00:00+00:00">
+<script type=application/ld+json>{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://chulheeyun.github.io/publication/yun2026beyond/"},"headline":"Loss Alone Is Not Enough: Stability and Geometry in Dynamic Sample Reweighting","datePublished":"2023-10-28T00:00:00Z","dateModified":"2026-12-19T00:00:00Z","author":{"@type":"Person","name":"Chulhee Yun"},"publisher":{"@type":"Organization","name":"Chulhee “Charlie” Yun","logo":{"@type":"ImageObject","url":"https://chulheeyun.github.io/media/icon_huab7a42417b42d6935dd5e37419205d92_14830_192x192_fill_lanczos_center_3.png"}},"description":"Dynamic sample reweighting can emphasize informative examples during training, and several recent methods use the per-sample loss to determine these weights. Per-sample loss indicates which samples are difficult, but it does not reveal how emphasizing those samples changes the geometry of the optimization update. We show that this distinction can matter even on simple strongly convex problems. For a broad class of loss-only reweighting schemes, upweighting higher-loss examples can lead to an arbitrarily worse local convergence rate than gradient descent with uniform sample weights. Moreover, for exponential loss-based reweighting, increasing the step size past a threshold produces a stable two-cycle (a persistent oscillation) even when uniform-weight gradient descent remains stable. To address this limitation, we propose **Geometry-Aware Reweighting (GAR)**, which chooses weights using both loss and gradient information. For minibatch SGD, GAR satisfies the standard upper bound of uniform-weight SGD minus an explicit nonnegative term, and it avoids the instability in our hard example. We also derive practical extensions to momentum and AdamW. Experiments on 120M--300M language models show that GAR achieves lower evaluation log-perplexity than both uniform-weight AdamW and the loss-based LinUpper reweighting (Sow et al., 2025)."}</script>
+<title>Loss Alone Is Not Enough: Stability and Geometry in Dynamic Sample Reweighting | Chulhee “Charlie” Yun</title>
 </head>
 <body id=top data-spy=scroll data-offset=70 data-target=#TableOfContents class="page-wrapper dark" data-wc-page-id=d2bdd5e648997b2772398b0ea0c1fc61>
 <script src=/js/wowchemy-init.min.d333d96014f7bcfa311294a92ace0d60.js></script>
@@ -102,7 +102,7 @@
 <div class=page-body>
 <div class=pub>
 <div class="article-container pt-3">
-<h1>Beyond Loss Gaps: Stability and Geometry in Dynamic Sample Reweighting</h1>
+<h1>Loss Alone Is Not Enough: Stability and Geometry in Dynamic Sample Reweighting</h1>
 <div class=article-metadata>
 <div>
 <span class=author-highlighted>
@@ -110,21 +110,25 @@ Chulhee Yun</span>, <span>
 Ananda Theertha Suresh</span>
 </div>
 <span class=article-date>
-September 2026
+December 2026
 </span>
+</div>
+<div class="btn-links mb-3">
+<a class="btn btn-outline-primary btn-page-header" href="https://openreview.net/forum?id=S89Rno3C6A" target=_blank rel=noopener>
+Paper</a>
 </div>
 </div>
 <div class=article-container>
 <h3>Abstract</h3>
-<p class=pub-abstract>Dynamic sample reweighting can emphasize informative examples, but it also changes update geometry. Under interpolation, the usual loss-gap view is sufficient; outside it, minibatch-dependent weights can amplify the mean-squared deviation of the weighted gradient from the full gradient by a factor quadratic in the minibatch size relative to uniform averaging. We construct a well-conditioned deterministic full-batch problem where the best local linear complexity of entropy-smoothed loss reweighting grows with component-gradient variation, while uniform gradient descent is unaffected by that variation. Motivated by this failure, we propose Geometry-Aware Reweighting (GAR), which retains the quadratic update norm in the same descent calculation. GAR preserves the usual minibatch-variance scale of uniform SGD, improves its convergence upper bound by an explicit nonnegative margin, and locally damps the directions in which loss-only weighting creates additional curvature. Experiments on language models from 120M to 300M parameters show improved average log-perplexity over uniform AdamW and loss-only reweighting.</p>
+<p class=pub-abstract>Dynamic sample reweighting can emphasize informative examples during training, and several recent methods use the per-sample loss to determine these weights. Per-sample loss indicates which samples are difficult, but it does not reveal how emphasizing those samples changes the geometry of the optimization update. We show that this distinction can matter even on simple strongly convex problems. For a broad class of loss-only reweighting schemes, upweighting higher-loss examples can lead to an arbitrarily worse local convergence rate than gradient descent with uniform sample weights. Moreover, for exponential loss-based reweighting, increasing the step size past a threshold produces a stable two-cycle (a persistent oscillation) even when uniform-weight gradient descent remains stable. To address this limitation, we propose <strong>Geometry-Aware Reweighting (GAR)</strong>, which chooses weights using both loss and gradient information. For minibatch SGD, GAR satisfies the standard upper bound of uniform-weight SGD minus an explicit nonnegative term, and it avoids the instability in our hard example. We also derive practical extensions to momentum and AdamW. Experiments on 120M&ndash;300M language models show that GAR achieves lower evaluation log-perplexity than both uniform-weight AdamW and the loss-based LinUpper reweighting (Sow et al., 2025).</p>
 <div class=row>
 <div class=col-md-1></div>
 <div class=col-md-10>
 <div class=row>
 <div class="col-12 col-md-3 pub-row-heading">Type</div>
 <div class="col-12 col-md-9">
-<a href=/publication/#3>
-Preprint
+<a href=/publication/#1>
+Conference paper
 </a>
 </div>
 </div>
@@ -137,7 +141,7 @@ Preprint
 <div class=col-md-10>
 <div class=row>
 <div class="col-12 col-md-3 pub-row-heading">Publication</div>
-<div class="col-12 col-md-9"><em>NeurIPS 2026 Workshop on Optimization for Machine Learning (OPT 2026)</em></div>
+<div class="col-12 col-md-9"><em>International Conference on Learning Representations 2027</em></div>
 </div>
 </div>
 <div class=col-md-1></div>
